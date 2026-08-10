@@ -479,6 +479,93 @@
   api.endGame = endGame;
   api.resetRun = resetLevel;
 
+  const isTouchDevice = () => {
+    return (
+      typeof window !== "undefined" &&
+      (navigator.maxTouchPoints > 0 ||
+        navigator.msMaxTouchPoints > 0 ||
+        (window.matchMedia && window.matchMedia("(pointer:coarse)").matches))
+    );
+  };
+
+  const mobileControls = document.getElementById("mobileControls");
+  const mobileLeftBtn = document.getElementById("mobileLeftBtn");
+  const mobileRightBtn = document.getElementById("mobileRightBtn");
+  const mobileJumpBtn = document.getElementById("mobileJumpBtn");
+  const mobileSlideBtn = document.getElementById("mobileSlideBtn");
+
+  if (isTouchDevice()) {
+    mobileControls?.classList.add("active");
+  }
+
+  if (mobileLeftBtn) {
+    mobileLeftBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (api.state.mode === "playing") {
+        player.changeLane(-1);
+      }
+    });
+    mobileLeftBtn.addEventListener("click", () => {
+      if (api.state.mode === "playing") {
+        player.changeLane(-1);
+      }
+    });
+  }
+
+  if (mobileRightBtn) {
+    mobileRightBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (api.state.mode === "playing") {
+        player.changeLane(1);
+      }
+    });
+    mobileRightBtn.addEventListener("click", () => {
+      if (api.state.mode === "playing") {
+        player.changeLane(1);
+      }
+    });
+  }
+
+  if (mobileJumpBtn) {
+    mobileJumpBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (api.state.mode === "playing") {
+        player.jump();
+      }
+    });
+    mobileJumpBtn.addEventListener("click", () => {
+      if (api.state.mode === "playing") {
+        player.jump();
+      }
+    });
+  }
+
+  if (mobileSlideBtn) {
+    let isSliding = false;
+    mobileSlideBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (api.state.mode === "playing" && !isSliding) {
+        player.slide();
+        isSliding = true;
+      }
+    });
+    mobileSlideBtn.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      player.stopSlide();
+      isSliding = false;
+    });
+    mobileSlideBtn.addEventListener("mousedown", () => {
+      if (api.state.mode === "playing" && !isSliding) {
+        player.slide();
+        isSliding = true;
+      }
+    });
+    mobileSlideBtn.addEventListener("mouseup", () => {
+      player.stopSlide();
+      isSliding = false;
+    });
+  }
+
   root.addEventListener("keydown", (event) => {
     const code = event.code;
     if (code === "Space" || code === "ArrowUp") {
