@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro Dash</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Endless Runner</p>
+            <h1>Metro Dash</h1>
+          </div>
+          <div class="hud-card">
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>Best</span>
+            <strong id="highScoreValue">0</strong>
+          </div>
+        </header>
+
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas" width="960" height="540"></canvas>
+          <div id="hud" class="hud-overlay" aria-live="polite">
+            <div class="hud-card hud-stat">
+              <span>Score</span>
+              <strong id="hudScore">0</strong>
+            </div>
+            <div class="hud-card hud-stat">
+              <span>High</span>
+              <strong id="hudHigh">0</strong>
+            </div>
+            <div class="hud-card hud-stat">
+              <span>Distance</span>
+              <strong id="hudDistance">0 m</strong>
+            </div>
+            <div class="hud-card hud-stat">
+              <span>Coins</span>
+              <strong id="hudCoins">0</strong>
+            </div>
+            <div class="hud-card hud-stat">
+              <span>Speed</span>
+              <strong id="hudSpeed">1x</strong>
+            </div>
+            <div class="hud-card hud-stat hud-powerups">
+              <span>Power-ups</span>
+              <strong id="hudPowerUps">None</strong>
+            </div>
+            <button id="pauseButton" class="pause-btn">Pause</button>
+          </div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-orb orb-one"></div>
+            <div class="overlay-orb orb-two"></div>
+            <div class="overlay-card menu-card">
+              <div class="brand-block">
+                <div class="brand-badge">⚡</div>
+                <div>
+                  <p class="eyebrow">Neon Runner</p>
+                  <h2>Metro Dash</h2>
+                </div>
+              </div>
+
+              <p class="menu-copy">Rush through glowing rails, dodge hazards, and collect coins.</p>
+
+              <div class="stats-row">
+                <div class="stat-pill">
+                  <span>High Score</span>
+                  <strong id="menuHighScore">0</strong>
+                </div>
+                <div class="stat-pill">
+                  <span>Coins</span>
+                  <strong id="menuCoins">0</strong>
+                </div>
+              </div>
+
+              <div id="menuActions" class="menu-actions">
+                <button id="playButton" class="primary-btn">Play</button>
+                <button id="shopButton" class="ghost-btn">Shop</button>
+                <button id="settingsButton" class="ghost-btn">Settings</button>
+                <button id="exitButton" class="ghost-btn danger-btn">Exit</button>
+              </div>
+
+              <div id="pauseActions" class="menu-actions pause-actions is-hidden">
+                <button id="resumeButton" class="primary-btn">Resume</button>
+                <button id="restartButton" class="ghost-btn">Restart</button>
+                <button id="pauseSettingsButton" class="ghost-btn">Settings</button>
+                <button id="mainMenuButton" class="ghost-btn danger-btn">Return to Main Menu</button>
+              </div>
+
+              <div id="gameOverStats" class="game-over-stats is-hidden">
+                <div class="stat-pill">
+                  <span>Final Score</span>
+                  <strong id="finalScoreValue">0</strong>
+                </div>
+                <div class="stat-pill">
+                  <span>Distance</span>
+                  <strong id="finalDistanceValue">0 m</strong>
+                </div>
+                <div class="stat-pill">
+                  <span>Coins</span>
+                  <strong id="finalCoinsValue">0</strong>
+                </div>
+                <div class="stat-pill">
+                  <span>High Score</span>
+                  <strong id="finalHighValue">—</strong>
+                </div>
+              </div>
+
+              <div id="gameOverActions" class="menu-actions game-over-actions is-hidden">
+                <button id="gameOverPlayButton" class="primary-btn">Play Again</button>
+                <button id="gameOverMainMenuButton" class="ghost-btn danger-btn">Main Menu</button>
+              </div>
+
+              <div id="shopView" class="shop-view is-hidden">
+                <div class="shop-header">
+                  <div>
+                    <p class="eyebrow">Neon Store</p>
+                    <h3>Unlock your style</h3>
+                  </div>
+                  <div class="coin-badge">
+                    <span>Coins</span>
+                    <strong id="shopCoinBalance">0</strong>
+                  </div>
+                </div>
+                <div id="shopItems" class="shop-items"></div>
+                <div class="shop-footer">
+                  <button id="shopBackButton" class="ghost-btn">Back</button>
+                </div>
+              </div>
+
+              <div id="settingsView" class="settings-view is-hidden">
+                <div class="settings-header">
+                  <div>
+                    <p class="eyebrow">Audio & Display</p>
+                    <h3>Settings</h3>
+                  </div>
+                </div>
+                <div class="settings-grid">
+                  <label class="settings-row">
+                    <span>Music Volume</span>
+                    <input id="musicVolume" type="range" min="0" max="100" value="70" />
+                  </label>
+                  <label class="settings-row">
+                    <span>Sound Effects</span>
+                    <input id="sfxVolume" type="range" min="0" max="100" value="80" />
+                  </label>
+                  <label class="settings-row">
+                    <span>Graphics Quality</span>
+                    <select id="graphicsQuality">
+                      <option value="low">Low</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </label>
+                  <label class="settings-row checkbox-row">
+                    <span>Fullscreen</span>
+                    <input id="fullscreenToggle" type="checkbox" />
+                  </label>
+                </div>
+                <div class="settings-actions">
+                  <button id="resetProgressButton" class="ghost-btn danger-btn">Reset Progress</button>
+                  <button id="settingsSaveButton" class="primary-btn">Save</button>
+                  <button id="settingsBackButton" class="ghost-btn">Back</button>
+                </div>
+              </div>
+
+              <p id="menuStatus" class="menu-status">Choose your path and dash into the city.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer-bar">
+          <div class="status-pill" id="statusValue">Ready to sprint</div>
+          <div class="legend">Built with HTML, CSS, and JavaScript</div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="js/save.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/powerups.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
